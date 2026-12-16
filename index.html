@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mən səni sevirəm</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ background:radial-gradient(circle,#fffaff,#ffe0eb,#f5bfd5);
+}
+
+.scene {
+ position:relative;
+ width:min(100vw,480px);
+ height:520px;
+ display:grid;
+ place-items:center;
+}
+
+.cat {
+ width:310px;
+ position:absolute;
+ z-index:2;
+ top:115px;
+ animation:bounce 3s ease-in-out infinite;
+}
+
+.heart-text {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:3;
+ pointer-events:none;
+}
+
+.heart-text text {
+ fill:#bd4775;
+ font-family:Georgia,serif;
+ font-size:15px;
+ font-weight:bold;
+ letter-spacing:1.5px;
+}
+
+.tail {
+ transform-origin:218px 300px;
+ animation:wag 2s infinite ease-in-out;
+}
+
+.eye {
+ transform-origin:center;
+ animation:blink 4s infinite;
+}
+
+.bouquet {
+ transform-origin:150px 205px;
+ animation:sway 2.5s infinite ease-in-out;
+}
+
+@keyframes bounce {
+ 50% { transform:translateY(-9px); }
+}
+
+@keyframes wag {
+ 50% { transform:rotate(12deg); }
+}
+
+@keyframes blink {
+ 0%,45%,49%,100% { transform:scaleY(1); }
+ 47% { transform:scaleY(.08); }
+}
+
+@keyframes sway {
+ 50% { transform:rotate(5deg); }
+}
+
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+<!-- TAM KALP ŞEKLİNDE SABİT YAZI -->
+<svg class="heart-text" viewBox="0 0 480 520">
+<defs>
+<path id="heartPath"
+d="M240 475
+C190 425 35 330 35 190
+C35 95 145 45 240 145
+C335 45 445 95 445 190
+C445 330 290 425 240 475 Z"/>
+</defs>
+
+<text>
+<textPath href="#heartPath" textLength="1300"
+lengthAdjust="spacingAndGlyphs">
+Mən səni sevirəm ♥ Mən səni sevirəm ♥ Mən səni sevirəm ♥ Mən səni sevirəm ♥
+</textPath>
+</text>
+</svg>
+
+<!-- KEDİ VE PAPATYALAR -->
+<svg class="cat" viewBox="0 0 300 360">
+
+<g>
+
+<!-- Kuyruk -->
+<path class="tail"
+d="M215 285 Q285 275 260 220 Q250 195 275 185"
+fill="none" stroke="#c9937d" stroke-width="19"
+stroke-linecap="round"/>
+
+<!-- Kulaklar -->
+<path d="M72 115 L55 28 Q53 12 70 27 L119 70Z"
+fill="#f3d0bd" stroke="#9e7669" stroke-width="3"/>
+<path d="M181 70 L228 27 Q245 12 242 30 L226 116Z"
+fill="#f3d0bd" stroke="#9e7669" stroke-width="3"/>
+
+<path d="M72 72 L65 37 L99 72Z" fill="#eaa9b5"/>
+<path d="M202 72 L234 37 L224 81Z" fill="#eaa9b5"/>
+
+<!-- Baş -->
+<ellipse cx="150" cy="145" rx="103" ry="95"
+fill="#f3d0bd" stroke="#9e7669" stroke-width="3"/>
+
+<!-- Yanaklar -->
+<ellipse cx="92" cy="170" rx="22" ry="13"
+fill="#e9a6ad" opacity=".6"/>
+<ellipse cx="208" cy="170" rx="22" ry="13"
+fill="#e9a6ad" opacity=".6"/>
+
+<!-- Gözler -->
+<g class="eye" fill="#49352f">
+<ellipse cx="112" cy="137" rx="7" ry="12"/>
+<ellipse cx="188" cy="137" rx="7" ry="12"/>
+</g>
+
+<!-- Burun -->
+<path d="M143 157 Q150 149 157 157 Q150 167 143 157"
+fill="#bd7180"/>
+<path d="M150 165 Q140 178 130 169 M150 165 Q160 178 170 169"
+fill="none" stroke="#79544b" stroke-width="2.5"
+stroke-linecap="round"/>
+
+<!-- Bıyık -->
+<g stroke="#9e7669" stroke-width="2" fill="none">
+<path d="M105 161 L65 153 M105 170 L62 173"/>
+<path d="M195 161 L235 153 M195 170 L238 173"/>
+</g>
+
+<!-- Gövde -->
+<ellipse cx="150" cy="270" rx="75" ry="83"
+fill="#f3d0bd" stroke="#9e7669" stroke-width="3"/>
+<ellipse cx="150" cy="282" rx="43" ry="53" fill="#fff1e9"/>
+
+<!-- Ayaklar -->
+<ellipse cx="108" cy="328" rx="26" ry="18"
+fill="#f3d0bd" stroke="#9e7669" stroke-width="2"/>
+<ellipse cx="192" cy="328" rx="26" ry="18"
+fill="#f3d0bd" stroke="#9e7669" stroke-width="2"/>
+
+<!-- Çiçek buketi -->
+<g class="bouquet">
+
+<g stroke="#548b58" stroke-width="4" fill="none"
+stroke-linecap="round">
+<path d="M128 255 Q119 215 106 193"/>
+<path d="M145 250 Q145 210 145 185"/>
+<path d="M162 252 Q175 214 184 194"/>
+<path d="M136 250 Q130 222 125 205"/>
+<path d="M155 250 Q162 225 169 207"/>
+</g>
+
+<g fill="#78a979">
+<path d="M119 230 Q92 208 106 207 Q123 209 119 230"/>
+<path d="M170 230 Q193 208 184 207 Q167 209 170 230"/>
+<path d="M138 241 Q112 230 119 221 Q136 224 138 241"/>
+</g>
+
+<!-- Üç detaylı papatya -->
+<g id="daisy">
+<g transform="translate(106 185)">
+<g fill="#fffefa" stroke="#eee5d9" stroke-width=".6">
+<ellipse cy="-13" rx="5" ry="11"/>
+<ellipse cy="13" rx="5" ry="11"/>
+<ellipse cx="-13" rx="11" ry="5"/>
+<ellipse cx="13" rx="11" ry="5"/>
+<ellipse cx="-9" cy="-9" rx="5" ry="11"/>
+<ellipse cx="9" cy="-9" rx="5" ry="11"/>
+<ellipse cx="-9" cy="9" rx="5" ry="11"/>
+<ellipse cx="9" cy="9" rx="5" ry="11"/>
+</g>
+<circle r="7" fill="#f3c94f"/>
+</g>
+
+<g transform="translate(145 170)">
+<g fill="#fffefa">
+<ellipse cy="-13" rx="5" ry="11"/>
+<ellipse cy="13" rx="5" ry="11"/>
+<ellipse cx="-13" rx="11" ry="5"/>
+<ellipse cx="13" rx="11" ry="5"/>
+<ellipse cx="-9" cy="-9" rx="5" ry="11"/>
+<ellipse cx="9" cy="-9" rx="5" ry="11"/>
+<ellipse cx="-9" cy="9" rx="5" ry="11"/>
+<ellipse cx="9" cy="9" rx="5" ry="11"/>
+</g>
+<circle r="7" fill="#f3c94f"/>
+</g>
+
+<g transform="translate(184 185)">
+<g fill="#fffefa">
+<ellipse cy="-13" rx="5" ry="11"/>
+<ellipse cy="13" rx="5" ry="11"/>
+<ellipse cx="-13" rx="11" ry="5"/>
+<ellipse cx="13" rx="11" ry="5"/>
+<ellipse cx="-9" cy="-9" rx="5" ry="11"/>
+<ellipse cx="9" cy="-9" rx="5" ry="11"/>
+<ellipse cx="-9" cy="9" rx="5" ry="11"/>
+<ellipse cx="9" cy="9" rx="5" ry="11"/>
+</g>
+<circle r="7" fill="#f3c94f"/>
+</g>
+</g>
+
+<!-- Pembe kurdele -->
+<path d="M133 232 Q150 241 166 232
+Q166 250 150 248 Q135 250 133 232Z"
+fill="#df83a6"/>
+<path d="M150 239 L139 260 L151 255 L161 260 L155 239Z"
+fill="#c96891"/>
+
+</g>
+
+<!-- Patiler -->
+<path d="M91 245 Q105 230 120 242"
+fill="none" stroke="#d8a28d" stroke-width="13"
+stroke-linecap="round"/>
+<path d="M209 245 Q195 230 180 242"
+fill="none" stroke="#d8a28d" stroke-width="13"
+stroke-linecap="round"/>
+
+</g>
+</svg>
+
+</div>
+</body>
+</html>
